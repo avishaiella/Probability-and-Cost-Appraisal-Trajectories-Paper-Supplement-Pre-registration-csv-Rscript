@@ -1,0 +1,21 @@
+R version 4.6.0 (2026-04-24)
+Platform: aarch64-apple-darwin25.4.0
+Running under: macOS Tahoe 26.7.3
+
+Matrix products: default
+BLAS:   /opt/homebrew/Cellar/openblas/0.3.33/lib/libopenblasp-r0.3.33.dylib 
+LAPACK: /opt/homebrew/Cellar/r/4.6.0/lib/R/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] en_US/en_US/en_US/C/en_US/en_US
+
+tzcode source: internal
+
+attached base packages:
+[1] parallel  stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] lavaan_0.6-21
+
+loaded via a namespace (and not attached):
+[1] MASS_7.3-65    compiler_4.6.0 mnormt_2.1.2   pbivnorm_0.6.0 stats4_4.6.0   quadprog_1.5-8
