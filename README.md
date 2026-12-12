@@ -4,6 +4,10 @@ Data, analysis code, preregistration and supplementary materials for the
 manuscript of the same name (under review). Blinded copies are provided for
 anonymous peer review.
 
+**Reviewers:** to get all files at once, click **ZIP** at the top left of this
+page (next to "Search files"). This downloads the whole folder; unzip it and
+open the documents or run the scripts from there.
+
 ## Contents
 
 | File | What it is |
