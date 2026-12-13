@@ -16,12 +16,33 @@ open the documents or run the scripts from there.
 | `PCQ_Supplement_JCCP_v43_BLINDED.docx` | Supplementary materials: Sections S1–S19, Tables S1–S26, Figures S1–S2. |
 | `osf_prereg.docx` | The preregistration, AsPredicted template, transcribed verbatim from the OSF record. Registered before data collection, with one amendment adding the 6-month follow-up. |
 | `R/PCQ_v43_lag_specific_model.R` | Eight-assessment panel model reported in the main text, with the Session 1 to 2 lagged paths estimated separately: Figure 2, the Table 3 panel rows and supplement Section S19 (Tables S24–S26), including the positive affect model. |
-| `R/PCQ_v43_direct_path_model.R` | The candidate structures compared with lagged paths equal across transitions (supplement Table S23). `PCQ_v43_lag_specific_model.R` reuses its data and model-building code. |
+| `R/PCQ_v43_direct_path_model.R` | The candidate structures compared with lagged paths equal across transitions (supplement Table S23). The other two panel-model scripts repeat its data preparation and model builder, so each script runs on its own. |
 | `R/PCQ_v43_four_construct_check.R` | Tests adding pre-speech positive affect as a fourth construct and checks the cost path to positive affect in the equal-paths model (supplement Section S19). |
 | `csv/v43_*.csv`, `figures/figure2_lag_specific_riclpm.png`, `sessionInfo_v43_lag_specific.txt` | Output of `PCQ_v43_lag_specific_model.R`, as reported. |
+| `figures/summary/` | One summary graph per script section (file names start with the section number), written when the scripts run. |
 | `R/PCQ_v43_reproduction.R` | All other reported analyses, tables and figures, including the four-occasion panel model retained as a sensitivity analysis. |
 | `data/pcq_analysis_public.csv` | Analysis dataset: 352 participants, item-level responses, no identifying information. |
 | `data/data_corrections_v43.csv` | Every cell of the analysis dataset that was corrected from an earlier version of the data file, with the original and corrected values and the reason. |
+
+## Reading and running the code line by line
+
+The scripts are written so that they can be read and run one line at a time.
+Open a script in RStudio, set the working directory to this folder (Session >
+Set Working Directory), and press Ctrl+Enter (Cmd+Enter on a Mac) to run each
+line in turn, or run the whole file.
+
+- Each script is divided into numbered sections. Every section opens with a
+  banner stating what it does, what it produces (with the table or figure of
+  the paper it belongs to) and what it needs from earlier sections.
+- Within a section, numbered steps are preceded by a short comment saying what
+  the step does and, where it is not obvious, why.
+- There is one statement per line. Helper functions are used only for steps
+  that repeat, are defined at the top of the section that uses them, and are
+  described there.
+- Every section ends with a summary graph of what the section found. It is shown
+  in the Plots pane and saved to `figures/summary/`.
+- Run the sections of a script in order: later sections use objects and saved
+  model files that earlier sections create.
 
 ## Reproducing the results
 
@@ -37,11 +58,11 @@ Rscript R/PCQ_v43_lag_specific_model.R
 Rscript R/PCQ_v43_reproduction.R
 ```
 
-All four scripts are in `R/`. Run them from this folder, the one that holds `R/` and `data/`; their outputs are written here. `PCQ_v43_direct_path_model.R` needs `lavaan` only, uses up to the number of cores in `PCQ_CORES`, caches its fits in `v43_direct_path_fits/`, and writes `csv/v43_direct_path_*.csv`, `figures/figure2_direct_path_riclpm.png` and `sessionInfo_v43_direct_path.txt`.
+All four scripts are in `R/`. Run them from this folder, the one that holds `R/` and `data/`; their outputs are written here. `PCQ_v43_direct_path_model.R` needs `lavaan` and `ggplot2`, uses up to the number of cores in `PCQ_CORES`, caches its fits in `v43_direct_path_fits/`, and writes `csv/v43_direct_path_*.csv`, `figures/figure2_direct_path_riclpm.png` and `sessionInfo_v43_direct_path.txt`.
 
-`PCQ_v43_four_construct_check.R` runs after the direct-path script, reuses its model code and start values, and writes `csv/v43_four_construct_specs.csv` and `csv/v43_cost_positive_affect_checks.csv`.
+`PCQ_v43_four_construct_check.R` runs after the direct-path script: it repeats that script's data preparation and model builder, uses its saved selected model (`v43_direct_path_fits/A.rds`) for start values, and writes `csv/v43_four_construct_specs.csv` and `csv/v43_cost_positive_affect_checks.csv`.
 
-`PCQ_v43_lag_specific_model.R` needs `lavaan` only and `R/PCQ_v43_direct_path_model.R`, from which it reads sections 1 and 2 (data, parcels, model builder) without running that script's fits. It fits its models in three stages, caches them in `v43_fits/`, uses up to `PCQ_CORES` cores (default 8; about 25 minutes with 8), and writes `csv/v43_*.csv`, `figures/figure2_lag_specific_riclpm.png` and `sessionInfo_v43_lag_specific.txt`.
+`PCQ_v43_lag_specific_model.R` needs `lavaan` and `ggplot2` and runs on its own: its Section 0 repeats the data preparation, parcels and model builder of `PCQ_v43_direct_path_model.R`. It fits its models in three stages, caches them in `v43_fits/`, uses up to `PCQ_CORES` cores (default 8; about 25 minutes with 8), and writes `csv/v43_*.csv`, `figures/figure2_lag_specific_riclpm.png` and `sessionInfo_v43_lag_specific.txt`.
 
 `PCQ_v43_reproduction.R` reads `data/pcq_analysis_public.csv` (override the
 location with the `PCQ_DATA_PATH` environment variable), checks the data
@@ -67,6 +88,18 @@ Rscript R/PCQ_v43_reproduction.R
 The third call writes `csv/no_cartoon_comparison.csv`, which is supplement
 Table S21. Nothing is re-implemented for the sensitivity analysis: it is the
 same code over a smaller sample.
+
+## Numerical precision
+
+The latent panel models are fitted iteratively and stop once the fit can no
+longer be improved within the optimizer's tolerance. Rerunning the scripts,
+on another computer or on the same one at a different time, can therefore
+change estimates, standard errors and test statistics beyond the third
+decimal. The values reported in the paper do not change at the precision
+reported. Models reported as not admissible can differ more, because they
+have no well-defined solution; one of them, in Section 12 of
+`PCQ_v43_reproduction.R`, may fail to converge at all, in which case the
+script says so and continues.
 
 ## The reported panel model
 
@@ -100,7 +133,7 @@ controls its initial condition. Its figure,
 
 ## How the script is organized
 
-The header of `PCQ_v43_reproduction.R` lists all 18 sections and names the part of the paper each one
+The header of `PCQ_v43_reproduction.R` explains how to run it and the conventions it uses, and lists all 18 sections and names the part of the paper each one
 produces. In outline: Section 1 covers the Aim 1 trajectory models and the Aim 3
 clinical-outcome models (Figure 1, Table 2); Sections 2 to 8 the measurement
 work and the Aim 2 four-occasion panel and multilevel models (Table 1,
