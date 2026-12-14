@@ -490,8 +490,9 @@ s01_plot <- ggplot(s01_df, aes(x = beta, y = id, colour = from, shape = adm)) +
   scale_shape_manual(values = c(Admissible = 16, `Not admissible` = 1)) +
   labs(title = "Four-construct model: total paths in eight specifications",
        x = "Standardized total path", y = "Specification", colour = "From", shape = NULL,
-       caption = paste("H_<in-session factors>_<initial condition>_<positive affect to in-session change>;",
-                       "BLC = anxiety, probability and cost, BL = without cost (see step before SPEC)")) +
+       caption = paste("Codes: H_<in-session factors>_<initial condition>_<positive affect to in-session change>",
+                       "BLC = anxiety, probability and cost; BL = without cost (see the step before SPEC)",
+                       sep = "\n")) +
   theme_minimal()
 save_summary(s01_plot, "four_construct_S01_specifications.png")
 rm(s01_df, s01_plot)

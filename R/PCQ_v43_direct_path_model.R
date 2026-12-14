@@ -1,6 +1,6 @@
 ## =============================================================================
 ## PCQ v43: the eight-assessment direct-path RI-CLPM
-## (supplement Section S19, Tables S23 and S24).
+## (supplement Section S19, Table S23).
 ##
 ## Run from the project folder, the one that holds R/ and data/pcq_analysis_public.csv:
 ##     Rscript R/PCQ_v43_direct_path_model.R
@@ -643,11 +643,11 @@ rm(s04_df, s04_plot)
 
 
 ## =============================================================================
-## SECTION 5. Table S24: paths of the selected model
+## SECTION 5. Paths of the selected direct-path model (not a supplement table)
 ## =============================================================================
 ## What it does : total, level and in-session-change paths between the three constructs; tests of
 ##                differences between total paths; same-session correlations; detectable effect size.
-## Produces     : csv/v43_direct_path_selected_paths.csv (Table S24), csv/v43_direct_path_path_contrasts.csv,
+## Produces     : csv/v43_direct_path_selected_paths.csv, csv/v43_direct_path_path_contrasts.csv,
 ##                csv/v43_direct_path_same_session_correlations.csv.
 ## Needs        : the selected fit A (Section 3).
 
@@ -676,7 +676,7 @@ selected_path_row <- function(y, x) {
              beta_insession = b$est.std, p_insession = b$pvalue)
 }
 
-## ---- 5.3 Table S24: the nine paths ------------------------------------------------
+## ---- 5.3 The nine paths ------------------------------------------------------------
 P <- do.call(rbind, lapply(names(nm), function(y) do.call(rbind, lapply(names(nm), function(x) selected_path_row(y, x)))))
 write.csv(P, "csv/v43_direct_path_selected_paths.csv", row.names = FALSE)
 print(P, digits = 3, row.names = FALSE)
@@ -710,7 +710,7 @@ s05_plot <- ggplot(s05_df, aes(x = from, y = beta, colour = from)) +
   geom_pointrange(aes(ymin = lo, ymax = hi)) +
   facet_wrap(~ to) +
   scale_colour_manual(values = PAL_SUMMARY, guide = "none") +
-  labs(title = "Total paths of the selected direct-path model (Table S24)",
+  labs(title = "Total paths of the selected direct-path model",
        x = "From (pre-speech level)", y = "Standardized total path (95% CI)") +
   theme_minimal()
 save_summary(s05_plot, "direct_path_S05_selected_paths.png")
